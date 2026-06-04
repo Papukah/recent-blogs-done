@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Blog | Blogs</title>
+    <link rel="stylesheet" href="./stylesheets/style.css">
+    <link rel="stylesheet" href="./stylesheets/blogs.css">
+    <link rel="stylesheet" href="./stylesheets/header.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sen:wght@400..800&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+<%- include('partials/header', {email}) %>
+
+<div class="container blogs-wrapper">
+    <h1 class="main-title">THE BLOG</h1>
+
+    <h3 class="recent-heading">Recent blog posts</h3>
+
+    <div class="recent-grid">
+        <% if (recentBlogs && recentBlogs.length > 0) { %>
+            <% recentBlogs.forEach(function(item) { %>
+                <div class="blog-card">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/048/802/034/small/natural-leather-structure-material-abstract-texture-background-for-design-natural-color-skin-material-fashion-design-wallpaper-black-wall-texture-background-for-graphic-design-and-web-design-photo.jpg" alt="blog pic">
+                    <div class="card-content">
+                        <span class="meta">Author • 1 Jan 2023</span>
+                        <h4><%= item.title %></h4>
+                        <p><%= item.description %></p>
+                    </div>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+</div>
+
+</body>
+</html>
